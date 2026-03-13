@@ -5,6 +5,11 @@ from abc import ABC
 from abc import abstractmethod
 from bs4 import BeautifulSoup
 from logging import getLogger
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.support import expected_conditions as EC
 
 '''
 バージョンチェック抽象クラス
@@ -24,6 +29,19 @@ class AbstractVersionCheck(ABC):
             self.soup = BeautifulSoup(res.text, features="html.parser")
         except Exception as e:
             self.logger.error(self.__class__.__name__ + " html parse error")
+
+
+    def _new_driver(self) -> webdriver.Chrome:
+        chrome_options = Options()
+        chrome_options.add_argument("--headless=new")
+        chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--disable-gpu")
+        chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument("--lang=ja-JP")
+        chrome_options.add_argument("--window-size=1280,2000")
+        chrome_options.use_chromium = True
+
+        return webdriver.Chrome(service=Service(), options=chrome_options)
 
 
     @abstractmethod

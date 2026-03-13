@@ -24,9 +24,12 @@ from checkers.mysql import MySQL56VersionCheck
 from checkers.mysql import MySQL57VersionCheck
 from checkers.mysql import MySQL80VersionCheck
 from checkers.open_ssl import OpenSSLVersionCheck
+from checkers.netgear import ReadyNAS316VersionCheck
 from checkers.php import PHPVersionCheck
 from checkers.php_for_win import PHP4WindowsVersionCheck
+from checkers.qnap_ts464 import QnapTS464VersionCheck
 from checkers.teraterm import TeraTermVersionCheck
+from checkers.veracrypt import VeraCryptVersionCheck
 from checkers.windows import WindowsVersionCheck
 from checkers.winscp import WinSCPVersionCheck
 from checkers.wordpress import WordPressJPVersionCheck
@@ -76,7 +79,7 @@ checkers = (
     AcrobatVersionCheck(target_date, "https://helpx.adobe.com/acrobat/release-note/release-notes-acrobat-reader.html"),
     AdobeSecurityVersionCheck(target_date, "https://helpx.adobe.com/jp/security.html"),
     AndroidVersionCheck(target_date, "https://source.android.com/security/bulletin?hl=ja"),
-    ApacheVersionCheck(target_date, "http://httpd.apache.org/"),
+    # ApacheVersionCheck(target_date, "http://httpd.apache.org/"),
     AquosVersionCheck(target_date, "https://k-tai.sharp.co.jp/support/other/shm08/update/index.html"),
     AtermWG2600HP3VersionCheck(target_date, "https://www.aterm.jp/support/verup/wg2600hp3/fw.html"),
     ChromeVersionCheck(target_date, "https://chromereleases.googleblog.com/"),
@@ -88,19 +91,22 @@ checkers = (
     JPCertWeeklyCheck(target_date, "https://www.jpcert.or.jp/wr/{}.html".format(today.year)),
     KeePassVersionCheck(target_date, "https://keepass.info/news/news_all.html"),
     KeePassXCVersionCheck(target_date, "https://keepassxc.org/blog/"),
-    KusanagiVersionCheck(target_date, "https://kusanagi.tokyo/archives/"),
-    MODXVersionCheck(target_date, "http://modx.jp/news/"),
+    # KusanagiVersionCheck(target_date, "https://kusanagi.tokyo/archives/"),
+    MODXVersionCheck(target_date, "https://modx.com/blog/category/release/"),
     MS365AppsVersionCheck(target_date, "https://docs.microsoft.com/ja-jp/officeupdates/microsoft365-apps-security-updates"),
     # MySQL56VersionCheck(target_date, "https://dev.mysql.com/doc/relnotes/mysql/5.6/en/"),
     # MySQL57VersionCheck(target_date, "https://dev.mysql.com/doc/relnotes/mysql/5.7/en/"),
     # MySQL80VersionCheck(target_date, "https://dev.mysql.com/doc/relnotes/mysql/8.0/en/"),
+    # ReadyNAS316VersionCheck(target_date, "https://www.netgear.com/about/security/default-ja/"),
     # OpenSSLVersionCheck(target_date, "https://www.openssl.org/"),
     # PHP4WindowsVersionCheck(target_date, "http://windows.php.net/download/"),
     # PHPVersionCheck(target_date, "http://php.net/"),
+    QnapTS464VersionCheck(target_date, "https://www.qnap.com/ja-jp/download?model=ts-464&category=firmware"),
     RTX1200VersionCheck(target_date, "http://www.rtpro.yamaha.co.jp/RT/docs/relnote/Rev.10.01/"),
     RTX1210VersionCheck(target_date, "http://www.rtpro.yamaha.co.jp/RT/docs/relnote/Rev.14.01/"),
-    TeraStationVersionCheck(target_date, "http://buffalo.jp/download/driver/hd/ts5000_fw-win.html"),
-    TeraTermVersionCheck(target_date, "https://ja.osdn.net/projects/ttssh2/news/"),
+    # TeraStationVersionCheck(target_date, "http://buffalo.jp/download/driver/hd/ts5000_fw-win.html"),
+    TeraTermVersionCheck(target_date, "https://github.com/TeraTermProject/teraterm/tags"),
+    VeraCryptVersionCheck(target_date, "https://veracrypt.io/en/Release%20Notes.html"),
     WindowsVersionCheck(target_date, "https://portal.msrc.microsoft.com/ja-jp/security-guidance"),
     WinSCPVersionCheck(target_date, "https://winscp.net/eng/news.php"),
     WordPressJPVersionCheck(target_date, "https://ja.wordpress.org/releases/"),
